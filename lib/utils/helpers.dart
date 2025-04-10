@@ -1,0 +1,1 @@
+// Eventuella hjälpfunktioner som behövs för olika syften (t.ex. för att konvertera koordinater eller hantera tid).

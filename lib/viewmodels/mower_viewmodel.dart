@@ -1,0 +1,1 @@
+// Hanterar logik för att kommunicera med backend och Bluetooth, samt uppdaterar användargränssnittet med status och position.

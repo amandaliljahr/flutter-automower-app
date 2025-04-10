@@ -1,0 +1,1 @@
+// Hanterar användarens kommandon, som att starta/stanna gräsklipparen, och uppdaterar relevanta vyer.

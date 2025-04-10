@@ -1,0 +1,1 @@
+// Hanterar bildöverföring och klassificering via externa API:er (som Google Vision API).

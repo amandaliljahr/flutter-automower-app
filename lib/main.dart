@@ -1,3 +1,9 @@
+/* 
+Huvudfilen där appen startar, och initialiseringen av appen och olika skärmar sker.
+Här kan du också lägga till din appens övergripande navigation (t.ex. MaterialApp eller CupertinoApp).
+*/
+
+
 import 'package:flutter/material.dart';
 
 void main() {

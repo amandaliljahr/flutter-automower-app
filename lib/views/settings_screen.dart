@@ -1,0 +1,1 @@
+// Inställningar för att konfigurera appen och gräsklipparen.

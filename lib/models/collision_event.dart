@@ -1,0 +1,1 @@
+// Modell för att representera en kollisionshändelse, t.ex. en boolean isCollision och en bild collisionImage.

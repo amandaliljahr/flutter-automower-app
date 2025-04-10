@@ -1,0 +1,1 @@
+// Hemskärmen där användaren kan ge kommandon till gräsklipparen.

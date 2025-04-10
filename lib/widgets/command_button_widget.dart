@@ -1,0 +1,1 @@
+// Knapp-widget som används för att ge kommandon till gräsklipparen (start, stop, osv.).

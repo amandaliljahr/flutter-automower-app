@@ -1,0 +1,1 @@
+// Modell för att representera ett användarkommando, t.ex. start, stop, eller pause.

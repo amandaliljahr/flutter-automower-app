@@ -1,0 +1,1 @@
+// Skärm som visar gräsklipparens aktuella status och kollisionshändelser.
