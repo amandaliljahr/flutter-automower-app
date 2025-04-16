@@ -1,20 +1,25 @@
-// Inställningar för att konfigurera appen och gräsklipparen.
-
 import 'package:flutter/material.dart';
+import '../widgets/bottom_nav_widget.dart';
 
-class SettingsScreen extends StatefulWidget {
+class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
 
-  @override
-  State<SettingsScreen> createState() => _SettingsScreenState();
-}
+  void _onNavTapped(BuildContext context, int index) {
+    const routes = ['/home', '/status', '/settings'];
+    if (index != 2) {
+      Navigator.pushReplacementNamed(context, routes[index]);
+    }
+  }
 
-class _SettingsScreenState extends State<SettingsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Settings')),
-      body: Center(child: const Text('Settings Screen')),
+      body: const Center(child: Text('Settings Screen')),
+      bottomNavigationBar: BottomNavWidget(
+        currentIndex: 2,
+        onTap: (index) => _onNavTapped(context, index),
+      ),
     );
   }
 }

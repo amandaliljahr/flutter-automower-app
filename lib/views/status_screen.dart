@@ -1,20 +1,25 @@
-// Skärm som visar gräsklipparens aktuella status och kollisionshändelser.
-
 import 'package:flutter/material.dart';
+import '../widgets/bottom_nav_widget.dart';
 
-class StatusScreen extends StatefulWidget {
+class StatusScreen extends StatelessWidget {
   const StatusScreen({super.key});
 
-  @override
-  State<StatusScreen> createState() => _StatusScreenState();
-}
+  void _onNavTapped(BuildContext context, int index) {
+    const routes = ['/home', '/status', '/settings'];
+    if (index != 1) {
+      Navigator.pushReplacementNamed(context, routes[index]);
+    }
+  }
 
-class _StatusScreenState extends State<StatusScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Status')),
-      body: Center(child: const Text('Status Screen')),
+      body: const Center(child: Text('Status Screen')),
+      bottomNavigationBar: BottomNavWidget(
+        currentIndex: 1,
+        onTap: (index) => _onNavTapped(context, index),
+      ),
     );
   }
 }

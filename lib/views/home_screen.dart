@@ -1,20 +1,25 @@
-// Hemskärmen där användaren kan ge kommandon till gräsklipparen.
-
 import 'package:flutter/material.dart';
+import '../widgets/bottom_nav_widget.dart';
 
-class HomeScreen extends StatefulWidget {
+class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
-  @override
-  State<HomeScreen> createState() => _HomeScreenState();
-}
+  void _onNavTapped(BuildContext context, int index) {
+    const routes = ['/home', '/status', '/settings'];
+    if (index != 0) {
+      Navigator.pushReplacementNamed(context, routes[index]);
+    }
+  }
 
-class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Home')),
-      body: Center(child: const Text('Home Screen')),
+      body: const Center(child: Text('Home Screen')),
+      bottomNavigationBar: BottomNavWidget(
+        currentIndex: 0,
+        onTap: (index) => _onNavTapped(context, index),
+      ),
     );
   }
 }
