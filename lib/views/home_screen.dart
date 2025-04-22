@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../widgets/bottom_nav_widget.dart';
 import '../widgets/command_button_widget.dart';
+import '../widgets/connection_status_widget.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -23,7 +24,7 @@ class HomeScreen extends StatelessWidget {
         padding: const EdgeInsets.all(16.0),
         child: Column(
           children: [
-            // TODO: add connection_status_widget
+            const ConnectionStatusWidget(isConnected: false), // mock: true = ansluten
             const SizedBox(height: 12),
 
             // TODO: add status_card_widget (shows actual status like driving, stopped, collision)
