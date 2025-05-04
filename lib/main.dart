@@ -22,6 +22,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'AutomowerApp',
       theme: ThemeData(
+        scaffoldBackgroundColor: Colors.white38,
         primarySwatch: Colors.green,
       ),
       initialRoute: '/home',
