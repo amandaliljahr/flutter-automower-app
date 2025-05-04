@@ -15,11 +15,11 @@ class BottomNavWidget extends StatelessWidget {
     return BottomNavigationBar(
       currentIndex: currentIndex,
       onTap: onTap,
-      backgroundColor: Colors.white10,
-      selectedItemColor: Colors.indigo,
-      unselectedItemColor: Colors.white38,
+      backgroundColor: Colors.black,
+      selectedItemColor: const Color.fromARGB(255, 219, 61, 30),
+      unselectedItemColor: Colors.white,
       type: BottomNavigationBarType.fixed,
-      items: const [
+      items: [
         BottomNavigationBarItem(
           icon: Icon(Icons.home),
           label: 'Home',

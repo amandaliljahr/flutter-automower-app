@@ -14,7 +14,11 @@ class SettingsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Settings')),
+      appBar: AppBar(
+        backgroundColor: Colors.black,
+        title: const Text('Settings'),
+        centerTitle: true,
+      ),
       body: const Center(child: Text('Settings Screen')),
       bottomNavigationBar: BottomNavWidget(
         currentIndex: 2,

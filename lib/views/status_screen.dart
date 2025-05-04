@@ -14,7 +14,11 @@ class StatusScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Status')),
+      appBar: AppBar(
+        backgroundColor: Colors.black,
+        title: const Text('Status'),
+        centerTitle: true,
+      ),
       body: const Center(child: Text('Status Screen')),
       bottomNavigationBar: BottomNavWidget(
         currentIndex: 1,
