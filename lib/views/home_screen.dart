@@ -14,10 +14,19 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   final ValueNotifier<String> mowerStatus = ValueNotifier<String>('Stopped');
 
+  // Define a constant for spacing
+  static const double spacing = 12.0;
+
+  // Helper function to update mower status
+  void _updateMowerStatus(String status) {
+    mowerStatus.value = status;
+  }
+
   void _onNavTapped(BuildContext context, int index) {
     const routes = ['/home', '/status', '/settings'];
     if (index != 0) {
-      Navigator.pushReplacementNamed(context, routes[index]);
+      // Use pushNamed to allow navigation back
+      Navigator.pushNamed(context, routes[index]);
     }
   }
 
@@ -40,34 +49,34 @@ class _HomeScreenState extends State<HomeScreen> {
         child: Column(
           children: [
             const ConnectionStatusWidget(isConnected: false), // mock: true = ansluten
-            const SizedBox(height: 12),
+            const SizedBox(height: spacing),
 
             StatusCardWidget(statusNotifier: mowerStatus),
-            const SizedBox(height: 12),
+            const SizedBox(height: spacing),
 
             CommandButtonWidget(
               onForward: () {
                 print('Forward');
-                mowerStatus.value = 'Mowing';
+                _updateMowerStatus('Mowing');
               },
               onBackward: () {
                 print('Backward');
-                mowerStatus.value = 'Mowing';
+                _updateMowerStatus('Mowing');
               },
               onLeft: () {
                 print('Left');
-                mowerStatus.value = 'Mowing';
+                _updateMowerStatus('Mowing');
               },
               onRight: () {
                 print('Right');
-                mowerStatus.value = 'Mowing';
+                _updateMowerStatus('Mowing');
               },
               onStop: () {
                 print('Stop');
-                mowerStatus.value = 'Stopped';
+                _updateMowerStatus('Stopped');
               },
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: spacing),
           ],
         ),
       ),

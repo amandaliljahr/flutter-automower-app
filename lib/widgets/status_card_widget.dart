@@ -36,6 +36,9 @@ class StatusCardWidget extends StatelessWidget {
     return ValueListenableBuilder<String>(
       valueListenable: statusNotifier,
       builder: (context, status, child) {
+        final color = _getStatusColor(status);
+        final icon = _getStatusIcon(status);
+
         return Card(
           elevation: 4,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -44,8 +47,8 @@ class StatusCardWidget extends StatelessWidget {
             child: Row(
               children: [
                 Icon(
-                  _getStatusIcon(status),
-                  color: _getStatusColor(status),
+                  icon,
+                  color: color,
                   size: 32,
                 ),
                 const SizedBox(width: 16),
@@ -54,7 +57,7 @@ class StatusCardWidget extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
-                    color: _getStatusColor(status),
+                    color: color,
                   ),
                 ),
               ],
