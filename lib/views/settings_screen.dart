@@ -18,6 +18,7 @@ class SettingsScreen extends StatelessWidget {
         backgroundColor: Colors.black,
         title: const Text('Settings'),
         centerTitle: true,
+        automaticallyImplyLeading: false,  // Ta bort back-knappen
       ),
       body: const Center(child: Text('Settings Screen')),
       bottomNavigationBar: BottomNavWidget(

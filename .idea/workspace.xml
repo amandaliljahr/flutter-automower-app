@@ -5,13 +5,25 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="25d77393-e974-4bec-9b06-4772cfa025b6" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/libraries/Dart_Packages.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/libraries/Dart_Packages.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/g1_ims_app.iml" beforeDir="false" afterPath="$PROJECT_DIR$/g1_ims_app.iml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/lib/main.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/main.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/models/collision_event.dart" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/models/mower_position.dart" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/models/user_command.dart" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/services/api_service.dart" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/services/bluetooth_service.dart" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/services/image_service.dart" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/utils/constants.dart" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/utils/helpers.dart" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/viewmodels/command_viewmodel.dart" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/viewmodels/mower_viewmodel.dart" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/lib/views/home_screen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/views/home_screen.dart" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/lib/views/settings_screen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/views/settings_screen.dart" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/lib/views/status_screen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/views/status_screen.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/widgets/bottom_nav_widget.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/widgets/bottom_nav_widget.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/widgets/collision_visualization_widget.dart" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/widgets/mower_position_widget.dart" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/pubspec.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/pubspec.yaml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
