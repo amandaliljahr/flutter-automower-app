@@ -13,11 +13,8 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   final ValueNotifier<String> mowerStatus = ValueNotifier<String>('Stopped');
-
-  // Define a constant for spacing
   static const double spacing = 12.0;
 
-  // Helper function to update mower status
   void _updateMowerStatus(String status) {
     mowerStatus.value = status;
   }
@@ -25,8 +22,7 @@ class _HomeScreenState extends State<HomeScreen> {
   void _onNavTapped(BuildContext context, int index) {
     const routes = ['/home', '/status', '/settings'];
     if (index != 0) {
-      // Use pushNamed to allow navigation back
-      Navigator.pushNamed(context, routes[index]);
+      Navigator.pushReplacementNamed(context, routes[index]);
     }
   }
 
@@ -43,17 +39,16 @@ class _HomeScreenState extends State<HomeScreen> {
         backgroundColor: Colors.black,
         title: const Text('Mower Control Panel'),
         centerTitle: true,
+        automaticallyImplyLeading: false,  // Ta bort back-knappen
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16.0),
         child: Column(
           children: [
-            const ConnectionStatusWidget(isConnected: false), // mock: true = ansluten
+            const ConnectionStatusWidget(isConnected: false),
             const SizedBox(height: spacing),
-
             StatusCardWidget(statusNotifier: mowerStatus),
             const SizedBox(height: spacing),
-
             CommandButtonWidget(
               onForward: () {
                 print('Forward');
