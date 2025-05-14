@@ -1,1 +1,0 @@
-// Ansvarar för Bluetooth-kommunikationen mellan appen och gräsklipparen.
