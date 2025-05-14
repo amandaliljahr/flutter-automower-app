@@ -3,6 +3,7 @@ import '../widgets/bottom_nav_widget.dart';
 import '../widgets/command_button_widget.dart';
 import '../widgets/connection_status_widget.dart';
 import '../widgets/status_card_widget.dart';
+import '../widgets/battery_status_widget.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -70,6 +71,10 @@ class _HomeScreenState extends State<HomeScreen> {
                 print('Stop');
                 _updateMowerStatus('Stopped');
               },
+            ),
+            BatteryStatusWidget(
+              batteryLevel: 28,
+              isCharging: false,
             ),
             const SizedBox(height: spacing),
           ],

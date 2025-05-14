@@ -21,7 +21,7 @@ class StatusCardWidget extends StatelessWidget {
   IconData _getStatusIcon(String status) {
     switch (status.toLowerCase()) {
       case 'mowing':
-        return Icons.directions_car;
+        return Icons.grass;
       case 'stopped':
         return Icons.pause_circle_filled;
       case 'collision':

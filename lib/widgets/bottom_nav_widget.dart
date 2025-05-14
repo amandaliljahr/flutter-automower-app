@@ -21,16 +21,16 @@ class BottomNavWidget extends StatelessWidget {
       type: BottomNavigationBarType.fixed,
       items: [
         BottomNavigationBarItem(
-          icon: Icon(Icons.home),
-          label: 'Home',
+          icon: Icon(Icons.agriculture),
+          label: 'Mower',
         ),
         BottomNavigationBarItem(
-          icon: Icon(Icons.bar_chart),
-          label: 'Status',
+          icon: Icon(Icons.route),
+          label: 'Mower Path',
         ),
         BottomNavigationBarItem(
-          icon: Icon(Icons.settings),
-          label: 'Settings',
+          icon: Icon(Icons.article),
+          label: 'Log',
         ),
       ],
     );
