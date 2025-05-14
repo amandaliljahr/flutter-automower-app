@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../viewmodels/log_viewmodel.dart';
+import '../widgets/log_card.dart';
 import '../widgets/bottom_nav_widget.dart';
 
-class SettingsScreen extends StatelessWidget {
-  const SettingsScreen({super.key});
+class LogScreen extends StatelessWidget {
+  const LogScreen({super.key});
 
   void _onNavTapped(BuildContext context, int index) {
     const routes = ['/home', '/status', '/settings'];
@@ -13,14 +16,19 @@ class SettingsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final logs = context.watch<LogViewModel>().logs;
+
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.black,
-        title: const Text('Settings'),
+        title: const Text('Log'),
         centerTitle: true,
-        automaticallyImplyLeading: false,  // Ta bort back-knappen
+        automaticallyImplyLeading: false,
       ),
-      body: const Center(child: Text('Settings Screen')),
+      body: ListView.builder(
+        itemCount: logs.length,
+        itemBuilder: (context, index) => LogCard(log: logs[index]),
+      ),
       bottomNavigationBar: BottomNavWidget(
         currentIndex: 2,
         onTap: (index) => _onNavTapped(context, index),

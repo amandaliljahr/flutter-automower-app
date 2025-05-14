@@ -50,16 +50,27 @@ class _ScanScreenState extends State<ScanScreen> {
     if (_adapterState != BluetoothAdapterState.on) {
       return BluetoothOffScreen(adapterState: _adapterState);
     }
-
     return Scaffold(
+      extendBodyBehindAppBar: true,
+      appBar: AppBar(
+        backgroundColor: Colors.blue,
+        foregroundColor: Colors.white,
+        elevation: 0,
+        title: const Text(""),
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back),
+          onPressed: () => Navigator.pop(context),
+        ),
+      ),
       body: GetBuilder<BluetoothController>(
         init: BluetoothController(),
         builder: (controller) {
           return SingleChildScrollView(
             child: Column(
               children: [
+                const SizedBox(height: kToolbarHeight + 20),
                 Container(
-                  height: 180,
+                  height: 160,
                   width: double.infinity,
                   color: Colors.blue,
                   child: const Center(

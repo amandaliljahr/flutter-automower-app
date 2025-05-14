@@ -13,7 +13,7 @@ class StatusScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Mower Path Status'),
-        automaticallyImplyLeading: false, // Förhindrar back-knappen i appbaren
+        automaticallyImplyLeading: false, //
       ),
       body: Column(
         children: [
@@ -70,7 +70,7 @@ class StatusScreen extends StatelessWidget {
         ],
       ),
       bottomNavigationBar: BottomNavWidget(
-        currentIndex: 1, // Sätt rätt index här beroende på var du vill vara
+        currentIndex: 1,
         onTap: (index) {
           const routes = ['/home', '/status', '/settings'];
           if (index != 1) {

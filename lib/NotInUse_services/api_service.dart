@@ -1,1 +1,0 @@
-// Hanterar alla REST API-anrop till backend (t.ex. skicka positioner, ta emot bilder).

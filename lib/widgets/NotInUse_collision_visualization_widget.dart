@@ -1,1 +1,0 @@
-// Widget som visar kollisionshändelser eller bildöverföringar.

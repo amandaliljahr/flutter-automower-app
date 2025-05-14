@@ -1,1 +1,0 @@
-// En widget för att visa gräsklipparens position på en karta eller annan layout.

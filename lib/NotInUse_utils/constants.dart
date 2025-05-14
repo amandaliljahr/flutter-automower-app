@@ -1,1 +1,0 @@
-// Alla globala konstanter som används genom appen (t.ex. API-nycklar, URL:er).
