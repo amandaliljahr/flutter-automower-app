@@ -2,9 +2,9 @@ import 'package:flutter_blue_plus/flutter_blue_plus.dart';
 import 'dart:async';
 
 class BLEService {
-  final String deviceName = "Raspberry pi"; //propably something else
-  final Guid nusRxUuid = Guid("6e400002-b5a3-f393-e0a9-e50e24dcca9e");//looks something like this 
-  final Guid nusTxUuid = Guid("6e400003-b5a3-f393-e0a9-e50e24dcca9e");
+  final String deviceName = "IMS1";
+  final Guid nusRxUuid = Guid("8f2afb31-2163-48fa-a42b-6430801d2262");
+  final Guid nusTxUuid = Guid("799cfb3e-2e77-40c0-b11c-23e67b0a5500");
 
   BluetoothDevice? device;
   bool isConnected = false;
