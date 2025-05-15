@@ -1,1 +1,0 @@
-// Här definieras modellen för gräsklipparens position (t.ex. latitude, longitude).

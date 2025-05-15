@@ -3,9 +3,10 @@ import 'package:provider/provider.dart';
 import 'package:flutter_blue_plus/flutter_blue_plus.dart';
 
 import 'viewmodels/mower_path_viewmodel.dart';
+import 'viewmodels/log_viewmodel.dart';
 import 'views/home_screen.dart';
 import 'views/status_screen.dart';
-import 'views/settings_screen.dart';
+import 'views/log_screen.dart';
 import 'services/bluetooth/screens/scan_screen.dart';
 
 void main() {
@@ -14,7 +15,7 @@ void main() {
     MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => MowerPathViewModel()),
-        // Add any other controllers/viewmodels here
+        ChangeNotifierProvider(create: (_) => LogViewModel()),
       ],
       child: const MyApp(),
     ),
@@ -63,7 +64,7 @@ class MyApp extends StatelessWidget {
       routes: {
         '/home': (context) => const HomeScreen(),
         '/status': (context) => const StatusScreen(),
-        '/settings': (context) => const SettingsScreen(),
+        '/settings': (context) => const LogScreen(),
         '/bluetooth': (context) => const ScanScreen(),
       },
      // navigatorObservers: [BluetoothAdapterStateObserver()],
