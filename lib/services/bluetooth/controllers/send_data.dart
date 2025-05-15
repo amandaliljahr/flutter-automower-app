@@ -1,11 +1,14 @@
 import 'package:flutter_blue_plus/flutter_blue_plus.dart';
 import 'dart:async';
+import 'dart:convert';
 
 class BLEService {
   final String deviceName = "IMS1";
   final Guid nusRxUuid = Guid("8f2afb31-2163-48fa-a42b-6430801d2262");
   final Guid nusTxUuid = Guid("799cfb3e-2e77-40c0-b11c-23e67b0a5500");
 
+//"799cfb3e-2e77-40c0-b11c-23e67b0a5500"
+//"8f2afb31-2163-48fa-a42b-6430801d2262"
   BluetoothDevice? device;
   bool isConnected = false;
   List<BluetoothService> services = [];
@@ -16,6 +19,13 @@ class BLEService {
       device = targetDevice;
       isConnected = true;
       services = await targetDevice.discoverServices();
+
+      for (var service in services) {
+          print('Service UUID: ${service.uuid}');
+          for (var char in service.characteristics) {
+          print('  Characteristic UUID: ${char.uuid}');
+        }
+      }
     } catch (e) {
       throw Exception("Error connecting to device: $e");
     }
@@ -35,13 +45,30 @@ class BLEService {
   BluetoothCharacteristic? rxChar;
   BluetoothCharacteristic? txChar;
 
-  for (var service in services) {
+/*  for (var service in services) {
     for (var char in service.characteristics) {
       if (char.uuid == nusRxUuid) rxChar = char;
       if (char.uuid == nusTxUuid) txChar = char;
     }
   }
+*/
 
+  for (var service in services) {
+    for (var char in service.characteristics) {
+      if (char.uuid == nusTxUuid) {
+        if (char.properties.write || char.properties.writeWithoutResponse) {
+          rxChar = char;
+        }
+        if (char.properties.notify) {
+          txChar = char;
+        }
+
+        print("Found characteristic: ${char.uuid}");
+        print("  Write: ${char.properties.write}");
+        print("  Notify: ${char.properties.notify}");
+      }
+    }
+  }
   if (rxChar == null || txChar == null) {
     throw Exception("Required charcter not found");
   }
@@ -64,7 +91,7 @@ class BLEService {
     }
   });
 
-  await rxChar.write(data.codeUnits);
+  await rxChar.write(utf8.encode(data));
 
   return completer.future.timeout(
     Duration(seconds: 5),

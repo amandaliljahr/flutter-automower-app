@@ -134,7 +134,9 @@ class _ScanScreenState extends State<ScanScreen> {
                       );
                     }
 
-                    final results = snapshot.data!;
+                    final results = snapshot.data!
+                        .where((result) => result.device.platformName.isNotEmpty)
+                        .toList();
 
                     return ListView.builder(
                       shrinkWrap: true,
