@@ -5,6 +5,7 @@ import '../widgets/command_button_widget.dart';
 import '../widgets/connection_status_widget.dart';
 import '../widgets/status_card_widget.dart';
 import '../widgets/battery_status_widget.dart';
+import '../widgets/auto_mode_buttons_widget.dart';
 
 class HomeScreen extends StatefulWidget {
   final BLEService? bleService;
@@ -52,7 +53,7 @@ class _HomeScreenState extends State<HomeScreen> {
         backgroundColor: Colors.black,
         title: const Text('Mower Control Panel'),
         centerTitle: true,
-        automaticallyImplyLeading: false,  // Ta bort back-knappen
+        automaticallyImplyLeading: false,
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16.0),
@@ -65,30 +66,42 @@ class _HomeScreenState extends State<HomeScreen> {
             CommandButtonWidget(
               onForward: () {
                 print('Forward');
-                _sendCommand("forward:80"); // This needs to be changed to correct values
+                _sendCommand("forward:80");
                 _updateMowerStatus('Mowing');
               },
               onBackward: () {
                 print('Backward');
-                _sendCommand("backward:80"); // This needs to be changed to correct values
+                _sendCommand("backward:80");
                 _updateMowerStatus('Mowing');
               },
               onLeft: () {
                 print('Left');
-                _sendCommand("left:50"); // This needs to be changed to correct values
+                _sendCommand("left:50");
                 _updateMowerStatus('Mowing');
               },
               onRight: () {
                 print('Right');
-                _sendCommand("right:50"); // This needs to be changed to correct values
+                _sendCommand("right:50");
                 _updateMowerStatus('Mowing');
               },
               onStop: () {
                 print('Stop');
-                _sendCommand("stop"); // This needs to be changed to correct values
+                _sendCommand("stop");
                 _updateMowerStatus('Stopped');
               },
             ),
+
+            AutoModeButtonsWidget(
+              onStartAuto: () {
+                _sendCommand("auto:start");
+                _updateMowerStatus('Auto Mode Started');
+              },
+              onStopAuto: () {
+                _sendCommand("auto:stop");
+                _updateMowerStatus('Auto Mode Stopped');
+              },
+            ),
+
             BatteryStatusWidget(
               batteryLevel: 28,
               isCharging: false,
