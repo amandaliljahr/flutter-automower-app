@@ -5,7 +5,7 @@ import 'package:flutter_blue_plus/flutter_blue_plus.dart';
 import 'viewmodels/mower_path_viewmodel.dart';
 import 'viewmodels/log_viewmodel.dart';
 import 'views/home_screen.dart';
-import 'views/status_screen.dart';
+import 'views/path_screen.dart';
 import 'views/log_screen.dart';
 import 'services/bluetooth/screens/scan_screen.dart';
 
@@ -63,8 +63,8 @@ class MyApp extends StatelessWidget {
       initialRoute: '/home',
       routes: {
         '/home': (context) => const HomeScreen(),
-        '/status': (context) => const StatusScreen(),
-        '/settings': (context) => const LogScreen(),
+        '/path': (context) => const PathScreen(),
+        '/log': (context) => const LogScreen(),
         '/bluetooth': (context) => const ScanScreen(),
       },
      // navigatorObservers: [BluetoothAdapterStateObserver()],

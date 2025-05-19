@@ -8,7 +8,7 @@ class LogScreen extends StatelessWidget {
   const LogScreen({super.key});
 
   void _onNavTapped(BuildContext context, int index) {
-    const routes = ['/home', '/status', '/settings'];
+    const routes = ['/home', '/path', '/log'];
     if (index != 2) {
       Navigator.pushReplacementNamed(context, routes[index]);
     }

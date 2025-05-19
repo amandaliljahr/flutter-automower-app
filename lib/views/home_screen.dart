@@ -34,7 +34,7 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void _onNavTapped(BuildContext context, int index) {
-    const routes = ['/home', '/status', '/settings'];
+    const routes = ['/home', '/path', '/log'];
     if (index != 0) {
       Navigator.pushReplacementNamed(context, routes[index]);
     }

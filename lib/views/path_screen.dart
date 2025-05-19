@@ -3,8 +3,8 @@ import 'package:provider/provider.dart';
 import '../viewmodels/mower_path_viewmodel.dart';
 import '../widgets/bottom_nav_widget.dart';
 
-class StatusScreen extends StatelessWidget {
-  const StatusScreen({super.key});
+class PathScreen extends StatelessWidget {
+  const PathScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -72,7 +72,7 @@ class StatusScreen extends StatelessWidget {
       bottomNavigationBar: BottomNavWidget(
         currentIndex: 1,
         onTap: (index) {
-          const routes = ['/home', '/status', '/settings'];
+          const routes = ['/home', '/path', '/log'];
           if (index != 1) {
             Navigator.pushReplacementNamed(context, routes[index]);
           }
