@@ -7,7 +7,9 @@ import '../widgets/status_card_widget.dart';
 import '../widgets/battery_status_widget.dart';
 import '../widgets/auto_mode_buttons_widget.dart';
 
+// Main screen to control the mower manually or in auto mode.
 class HomeScreen extends StatefulWidget {
+  // BLEService is optional; used to send commands over Bluetooth.
   final BLEService? bleService;
 
   const HomeScreen({super.key, this.bleService});
@@ -17,9 +19,12 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  // Notifier to track the current mower status (e.g., Stopped, Mowing)
   final ValueNotifier<String> mowerStatus = ValueNotifier<String>('Stopped');
   static const double spacing = 12.0;
 
+  // Sends a command string to the mower via Bluetooth.
+  // Uses the BLEService passed to the screen.
   Future<void> _sendCommand(String command) async {
     try {
       await widget.bleService?.sendData(command);
@@ -29,20 +34,22 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
+  // Updates the mower status notifier with new status text.
   void _updateMowerStatus(String status) {
     mowerStatus.value = status;
   }
 
+  // Handles bottom navigation taps and navigates to the appropriate screen.
   void _onNavTapped(BuildContext context, int index) {
     const routes = ['/home', '/path', '/log'];
-    if (index != 0) {
+    if (index != 0) {  // Only navigate if not already on Home screen
       Navigator.pushReplacementNamed(context, routes[index]);
     }
   }
 
   @override
   void dispose() {
-    mowerStatus.dispose();
+    mowerStatus.dispose();  // Dispose notifier to avoid memory leaks
     super.dispose();
   }
 
@@ -53,16 +60,23 @@ class _HomeScreenState extends State<HomeScreen> {
         backgroundColor: Colors.black,
         title: const Text('Mower Control Panel'),
         centerTitle: true,
-        automaticallyImplyLeading: false,
+        automaticallyImplyLeading: false, // No back button on this main screen
       ),
+
+      // Scrollable area containing all controls and status widgets
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16.0),
         child: Column(
           children: [
+            // Shows Bluetooth connection status (currently hardcoded as disconnected)
             const ConnectionStatusWidget(isConnected: false),
             const SizedBox(height: spacing),
+
+            // Displays current mower status text using ValueNotifier
             StatusCardWidget(statusNotifier: mowerStatus),
             const SizedBox(height: spacing),
+
+            // Manual directional controls: forward, backward, left, right, stop
             CommandButtonWidget(
               onForward: () {
                 print('Forward');
@@ -91,6 +105,7 @@ class _HomeScreenState extends State<HomeScreen> {
               },
             ),
 
+            // Buttons to start or stop automatic mode
             AutoModeButtonsWidget(
               onStartAuto: () {
                 _sendCommand("auto:start");
@@ -102,12 +117,14 @@ class _HomeScreenState extends State<HomeScreen> {
               },
             ),
 
+            // Battery status indicator with level and charging status
             BatteryStatusWidget(
-              batteryLevel: 28,
+              batteryLevel: 28, // Example static battery level
               isCharging: false,
             ),
             const SizedBox(height: spacing),
 
+            // Button to navigate to Bluetooth connection screen
             ElevatedButton.icon(
               onPressed: () {
                 Navigator.pushNamed(context, '/bluetooth');
@@ -123,6 +140,8 @@ class _HomeScreenState extends State<HomeScreen> {
           ],
         ),
       ),
+
+      // Bottom navigation bar for switching between Home, Path, and Log screens
       bottomNavigationBar: BottomNavWidget(
         currentIndex: 0,
         onTap: (index) => _onNavTapped(context, index),

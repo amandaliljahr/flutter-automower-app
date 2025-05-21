@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 
+// A widget with two buttons to control automatic mower mode:
+// - 'Start Auto' (green text)
+// - 'Stop Auto' (red text)
 class AutoModeButtonsWidget extends StatelessWidget {
-  final VoidCallback onStartAuto;
-  final VoidCallback onStopAuto;
+  final VoidCallback onStartAuto; // Called when 'Start Auto' is pressed
+  final VoidCallback onStopAuto;  // Called when 'Stop Auto' is pressed
 
   const AutoModeButtonsWidget({
     super.key,
@@ -12,14 +15,15 @@ class AutoModeButtonsWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const double spacing = 12.0;
+    const double spacing = 12.0; // Spacing between elements
 
     return Column(
       children: [
-        const SizedBox(height: spacing),
+        const SizedBox(height: spacing), // Add spacing above buttons
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
+            // Start Auto button
             ElevatedButton(
               onPressed: onStartAuto,
               style: ElevatedButton.styleFrom(
@@ -38,6 +42,8 @@ class AutoModeButtonsWidget extends StatelessWidget {
                 ),
               ),
             ),
+
+            // Stop Auto button
             ElevatedButton(
               onPressed: onStopAuto,
               style: ElevatedButton.styleFrom(

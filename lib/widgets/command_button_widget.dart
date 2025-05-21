@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+// A widget with directional control buttons for a mower:
+// Forward, Backward, Left, Right, and Stop.
 class CommandButtonWidget extends StatelessWidget {
   final VoidCallback onForward;
   final VoidCallback onBackward;
@@ -19,9 +21,9 @@ class CommandButtonWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
-      mainAxisSize: MainAxisSize.min,
+      mainAxisSize: MainAxisSize.min, // Shrinks column to fit its content
       children: [
-        // Forward
+        // Forward button row
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -30,7 +32,7 @@ class CommandButtonWidget extends StatelessWidget {
         ),
         const SizedBox(height: 16),
 
-        // Left, stop, right
+        // Row with Left, Stop, and Right buttons
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -43,7 +45,7 @@ class CommandButtonWidget extends StatelessWidget {
         ),
         const SizedBox(height: 16),
 
-        // Backward
+        // Backward button row
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -54,20 +56,21 @@ class CommandButtonWidget extends StatelessWidget {
     );
   }
 
+  // Creates an individual button with the given icon and action.
   Widget _buildButton(IconData icon, VoidCallback onPressed) {
     return ElevatedButton(
       style: ElevatedButton.styleFrom(
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(20), // Rounded corners
         ),
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-        backgroundColor: Colors.grey[850],
+        backgroundColor: Colors.grey[850], // Dark background
       ),
       onPressed: onPressed,
       child: Icon(
         icon,
         size: 28,
-        color: Colors.greenAccent[400],
+        color: Colors.greenAccent[400], // Bright green icon
       ),
     );
   }

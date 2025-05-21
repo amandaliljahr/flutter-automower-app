@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 
+// A widget that displays battery status as an icon and percentage.
+// - Shows different icons and colors based on battery level.
+// - Can show charging status if `isCharging` is true (optional).
 class BatteryStatusWidget extends StatelessWidget {
-  final int batteryLevel; // 0–100
-  final bool isCharging;  // För framtida laddningsindikator
+  final int batteryLevel; // Battery percentage (0–100)
+  final bool isCharging;  // Shows charging icon if true (optional, not used yet)
 
   const BatteryStatusWidget({
     super.key,
@@ -14,6 +17,7 @@ class BatteryStatusWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     IconData batteryIcon;
 
+    // Choose icon based on charging state or battery level
     if (isCharging) {
       batteryIcon = Icons.battery_charging_full;
     } else if (batteryLevel >= 75) {
@@ -26,6 +30,7 @@ class BatteryStatusWidget extends StatelessWidget {
       batteryIcon = Icons.battery_alert;
     }
 
+    // Choose color based on battery level
     Color batteryColor;
     if (batteryLevel >= 50) {
       batteryColor = Colors.green;
@@ -37,12 +42,14 @@ class BatteryStatusWidget extends StatelessWidget {
 
     return Row(
       children: [
+        // Battery icon
         Icon(
           batteryIcon,
           color: batteryColor,
           size: 30,
         ),
         const SizedBox(width: 8),
+        // Battery percentage text
         Text(
           '$batteryLevel%',
           style: TextStyle(
