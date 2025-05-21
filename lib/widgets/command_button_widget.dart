@@ -61,16 +61,16 @@ class CommandButtonWidget extends StatelessWidget {
     return ElevatedButton(
       style: ElevatedButton.styleFrom(
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20), // Rounded corners
+          borderRadius: BorderRadius.circular(20),
         ),
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-        backgroundColor: Colors.grey[850], // Dark background
+        backgroundColor: Colors.grey[850],
       ),
       onPressed: onPressed,
       child: Icon(
         icon,
         size: 28,
-        color: Colors.greenAccent[400], // Bright green icon
+        color: Colors.greenAccent[400],
       ),
     );
   }

@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 // - 'Stop Auto' (red text)
 class AutoModeButtonsWidget extends StatelessWidget {
   final VoidCallback onStartAuto; // Called when 'Start Auto' is pressed
-  final VoidCallback onStopAuto;  // Called when 'Stop Auto' is pressed
+  final VoidCallback onStopAuto; // Called when 'Stop Auto' is pressed
 
   const AutoModeButtonsWidget({
     super.key,
@@ -15,11 +15,11 @@ class AutoModeButtonsWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const double spacing = 12.0; // Spacing between elements
+    const double spacing = 12.0;
 
     return Column(
       children: [
-        const SizedBox(height: spacing), // Add spacing above buttons
+        const SizedBox(height: spacing),
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
@@ -28,7 +28,8 @@ class AutoModeButtonsWidget extends StatelessWidget {
               onPressed: onStartAuto,
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.grey[850],
-                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(20),
                 ),
@@ -48,7 +49,8 @@ class AutoModeButtonsWidget extends StatelessWidget {
               onPressed: onStopAuto,
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.grey[850],
-                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(20),
                 ),

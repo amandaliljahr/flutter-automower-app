@@ -3,13 +3,13 @@ import 'package:flutter/material.dart';
 // ViewModel for managing the mower's path and collision points.
 // Uses ChangeNotifier to notify listeners of updates.
 class MowerPathViewModel extends ChangeNotifier {
-  // Private list holding all path points (coordinates of mower's path)
+  // Private list holding all path points (coordinates of mower's path).
   List<Offset> _pathPoints = [];
 
-  // Private list holding points where collisions occurred
+  // Private list holding points where collisions occurred.
   List<Offset> _collisionPoints = [];
 
-  // Public getters to expose the private lists to the UI or other components
+  // Public getters to expose the private lists to the UI or other components.
   List<Offset> get pathPoints => _pathPoints;
   List<Offset> get collisionPoints => _collisionPoints;
 
@@ -23,11 +23,11 @@ class MowerPathViewModel extends ChangeNotifier {
       _collisionPoints.add(point);
     }
 
-    // Notify listeners so UI or dependent components can update
+    // Notify listeners so UI or dependent components can update.
     notifyListeners();
   }
 
-  // Adds a point from a dynamic data map, typically parsed from JSON or similar.
+  // Adds a point from a dynamic data map.
   // Expects keys 'x', 'y' as numbers and optional 'collision' as bool.
   void addPointFromDynamicData(Map<String, dynamic> data) {
     final double? x = (data['x'] as num?)?.toDouble();
@@ -44,7 +44,7 @@ class MowerPathViewModel extends ChangeNotifier {
     _pathPoints.clear();
     _collisionPoints.clear();
 
-    // Notify listeners that the data has changed (cleared)
+    // Notify listeners that the data has changed.
     notifyListeners();
   }
 }
