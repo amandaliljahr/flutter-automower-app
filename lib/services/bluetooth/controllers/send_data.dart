@@ -42,7 +42,7 @@ class BLEService {
     }
   }
 
-// Sends the data in UINT8-format
+// Sends the data in UTF-8 format
   Future<List<String>> sendData(String data) async {
   if (device == null) throw Exception("Device not connected");
 
