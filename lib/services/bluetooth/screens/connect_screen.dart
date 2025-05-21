@@ -3,6 +3,7 @@ import 'package:flutter_blue_plus/flutter_blue_plus.dart';
 import 'package:g1_ims_app/services/bluetooth/controllers/send_data.dart';
 import 'package:g1_ims_app/views/home_screen.dart';
 
+// This screen is for connecting and disconnecting to a chosen device
 
 class ConnectScreen extends StatefulWidget {
   final BluetoothDevice device;
@@ -20,10 +21,9 @@ class _ConnectScreenState extends State<ConnectScreen> {
   @override
   void initState() {
     super.initState();
-   // _connectToDevice();
-    }
+  }
   
-
+// Connects to device
   Future<void> _connectToDevice() async {
     final bleService = BLEService();
 
@@ -46,6 +46,7 @@ class _ConnectScreenState extends State<ConnectScreen> {
     }
   }
 
+  // Disconnects to device
   Future<void> _disconnectToDevice() async {
     await widget.device.disconnect();
     setState(() {
@@ -54,6 +55,7 @@ class _ConnectScreenState extends State<ConnectScreen> {
     });
   }
 
+// UI for connect and disconnect screen
   @override
   Widget build(BuildContext context) {
 

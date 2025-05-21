@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_blue_plus/flutter_blue_plus.dart';
 
+// Screen for when Bluetooth is disabled
+
 class BluetoothOffScreen extends StatelessWidget {
   final BluetoothAdapterState adapterState;
 
   const BluetoothOffScreen({Key? key, required this.adapterState}) : super(key: key);
 
+// UI for the Bluetooth Off screen
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -33,7 +36,8 @@ class BluetoothOffScreen extends StatelessWidget {
               'Adapter State: $adapterState',
               style: const TextStyle(fontSize: 16, color: Colors.grey),
             ),
-    // Enable BT button doesn't lead to anything
+
+    // Enable BT button doesn't lead to anything as of now
             const SizedBox(height: 30),
             ElevatedButton(key: Key('enable_BT_button'),
               onPressed: () {
