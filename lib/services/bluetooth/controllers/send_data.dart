@@ -2,17 +2,18 @@ import 'package:flutter_blue_plus/flutter_blue_plus.dart';
 import 'dart:async';
 import 'dart:convert';
 
+// Functionality for sending and receiving data to and from the Raspberry Pi
+
 class BLEService {
   final String deviceName = "IMS1";
   final Guid nusRxUuid = Guid("8f2afb31-2163-48fa-a42b-6430801d2262");
   final Guid nusTxUuid = Guid("799cfb3e-2e77-40c0-b11c-23e67b0a5500");
 
-//"799cfb3e-2e77-40c0-b11c-23e67b0a5500"
-//"8f2afb31-2163-48fa-a42b-6430801d2262"
   BluetoothDevice? device;
   bool isConnected = false;
   List<BluetoothService> services = [];
 
+// Connects to device
   Future<void> connectToDevice(BluetoothDevice targetDevice) async {
     try {
       await targetDevice.connect();
@@ -20,6 +21,7 @@ class BLEService {
       isConnected = true;
       services = await targetDevice.discoverServices();
 
+    // Prints out UUIDs for assistence in seeing which one is being sent from RPI
       for (var service in services) {
           print('Service UUID: ${service.uuid}');
           for (var char in service.characteristics) {
@@ -31,6 +33,7 @@ class BLEService {
     }
   }
 
+  // Disconnects from device
   Future<void> disconnectFromDevice() async {
     if (device != null) {
       await device!.disconnect();
@@ -39,19 +42,12 @@ class BLEService {
     }
   }
 
+// Sends the data in UTF-8 format
   Future<List<String>> sendData(String data) async {
   if (device == null) throw Exception("Device not connected");
 
   BluetoothCharacteristic? rxChar;
   BluetoothCharacteristic? txChar;
-
-/*  for (var service in services) {
-    for (var char in service.characteristics) {
-      if (char.uuid == nusRxUuid) rxChar = char;
-      if (char.uuid == nusTxUuid) txChar = char;
-    }
-  }
-*/
 
   for (var service in services) {
     for (var char in service.characteristics) {

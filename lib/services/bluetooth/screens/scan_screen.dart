@@ -6,6 +6,8 @@ import 'package:g1_ims_app/services/bluetooth/controllers/bluetooth_controller.d
 import 'package:g1_ims_app/services/bluetooth/screens/bluetooth_off_screen.dart';
 import 'package:g1_ims_app/services/bluetooth/screens/connect_screen.dart';
 
+// Screen for scanning for devices
+
 class ScanScreen extends StatefulWidget {
   const ScanScreen({Key? key}) : super(key: key);
 
@@ -45,6 +47,7 @@ class _ScanScreenState extends State<ScanScreen> {
     super.dispose();
   }
 
+// UI for scanning
   @override
   Widget build(BuildContext context) {
     if (_adapterState != BluetoothAdapterState.on) {

@@ -1,6 +1,8 @@
 import 'package:flutter_blue_plus/flutter_blue_plus.dart';
 import 'package:get/get.dart';
 
+// Bluetooth controller that starts the scanning process
+
 class BluetoothController extends GetxController {
   var isScanning = false.obs;
 
@@ -8,6 +10,7 @@ class BluetoothController extends GetxController {
   void onInit() {
     super.onInit();
 
+    // Listens for scan results
     FlutterBluePlus.scanResults.listen((results) {
       if (results.isEmpty) {
         print("No devices found during scan.");
@@ -19,7 +22,7 @@ class BluetoothController extends GetxController {
     });
   }
 
-
+  // Scans for devices
   Future<void> scanDevices() async {
     if (isScanning.value) return;
 
